@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mandi Khata</title>
+<meta name="theme-color" content="#0b6e4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Mandi%20Khata%22%2C%20%22short_name%22%3A%20%22Khata%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%230b6e4f%22%2C%20%22theme_color%22%3A%20%22%230b6e4f%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520100%2520100%2527%253E%253Crect%2520width%253D%2527100%2527%2520height%253D%2527100%2527%2520rx%253D%252722%2527%2520fill%253D%2527%25230f9d58%2527/%253E%253Ctext%2520x%253D%252750%2527%2520y%253D%252768%2527%2520font-size%253D%252760%2527%2520text-anchor%253D%2527middle%2527%253E%25F0%259F%258C%25BE%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f1f5f2;--card:#fff;--tx:#14231a;--mut:#6a7c70;--ac:#0f9d58;--ac2:#0b6e4f;--ln:#e3ebe5;--in:#f6f9f7;--bad:#e5484d;--gold:#f5b942;--sh:0 4px 18px rgba(15,60,35,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1511;--card:#16211b;--tx:#eaf4ee;--mut:#8fa598;--ac:#34d399;--ac2:#10b981;--ln:#263a2f;--in:#101a15;--bad:#ff7b80;--sh:0 4px 18px rgba(0,0,0,.35)}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 14px 30px}
+.w{max-width:640px;margin:auto}
+.hd{background:linear-gradient(135deg,#0b6e4f,#0f9d58 60%,#38c98a);color:#fff;margin:0 -14px 14px;padding:22px 20px 26px;border-radius:0 0 26px 26px;box-shadow:var(--sh)}
+.hd h1{font-size:24px;margin:0;font-weight:800;letter-spacing:.2px}
+.hd p{margin:4px 0 0;font-size:13px;opacity:.85}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:var(--sh)}
+.top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=date],select{font-size:16px;padding:11px 12px;border:1.5px solid var(--ln);border-radius:12px;background:var(--in);color:var(--tx);min-width:0;width:100%;box-sizing:border-box;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(15,157,88,.18)}
+.scroll{overflow-x:auto;padding:8px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;min-width:440px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);text-align:left;padding:2px 6px}
+td{padding:2px 4px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:16px}
+td.n:nth-last-child(2){color:var(--ac)}
+.nq{font-weight:800;color:#7a5200;background:linear-gradient(90deg,#fde9b8,#fbd37a);border-radius:12px;padding:11px 12px;white-space:nowrap}
+button{font-size:15px;font-weight:600;padding:11px 16px;border-radius:12px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer;transition:transform .1s}
+button:active{transform:scale(.97)}
+button.p{background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;border:0;box-shadow:0 4px 12px rgba(15,157,88,.35)}
+.x{color:var(--bad);padding:8px 11px;border-radius:50%;line-height:1}
+.sum{background:linear-gradient(135deg,#0b6e4f,#0f9d58);color:#fff;border:0}
+.sum div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15px}
+.sum div:last-child{border:0;margin-top:6px;padding:12px 14px;background:rgba(255,255,255,.18);border-radius:14px;font-size:21px;font-weight:800}
+.hint{font-size:12px;color:var(--mut);display:block;margin-top:2px}
+p.hint{padding:6px;line-height:1.5}
+#del{font-size:13px;color:var(--mut);background:transparent}
+.ent{background:var(--in);border:1px solid var(--ln);border-radius:14px;padding:10px;margin-bottom:10px}
+.r1{display:flex;gap:8px;align-items:center}
+.r1>input:first-child,.r1>.nq{flex:1}
+.r1>input:nth-child(2){flex:1.3}
+.r1>.nq+input{flex:1.3}
+.r2{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.r2 b{font-size:17px;color:var(--tx);margin-left:3px}
+.r2 span:last-child b{color:var(--ac)}
+.js{color:var(--mut)}
+.st{font-size:17px;margin:0 0 10px}
+.bh,.b1{display:grid;grid-template-columns:1fr 1fr 1fr 34px;gap:6px;align-items:center}
+.bh{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);padding:0 2px 4px}
+.b1{margin-bottom:6px}
+.b1 input{padding:10px 8px}
+.b1 .bt{font-weight:800;font-size:16px;text-align:right;color:var(--ac);font-variant-numeric:tabular-nums}
+.b1 .x{padding:6px}
+.bsum{display:grid;grid-template-columns:1fr 1fr 1fr 34px;gap:6px;margin-top:12px;padding:12px 6px;border-radius:14px;background:linear-gradient(135deg,#0b6e4f,#0f9d58);color:#fff;font-weight:800;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.bsum small{display:block;font-size:10px;opacity:.8;font-weight:600;text-transform:uppercase}
+.bh,.b1,.bsum{grid-template-columns:1.1fr 1fr 1fr 1fr}
+.b1{padding:10px 6px;background:var(--in);border:1px solid var(--ln);border-radius:12px;font-weight:600;text-align:right;cursor:pointer;font-variant-numeric:tabular-nums}
+.b1.cu{border-color:var(--ac)}
+.b1 .bd{text-align:left;font-weight:800}
+.b1 small{display:block;font-size:10px;color:var(--mut);font-weight:600}
+.bh span:not(:first-child){text-align:right}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:5px;margin-bottom:14px;box-shadow:var(--sh)}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mut);padding:11px 6px;border-radius:12px}
+.tabs button.on{background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;box-shadow:0 4px 12px rgba(15,157,88,.3)}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+.tabs{position:fixed;left:10px;right:10px;bottom:0;margin:0;z-index:20;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;max-width:620px;margin-inline:auto;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+.tabs button{font-size:14px;min-height:48px}
+input[type=text],input[type=date],select,button{min-height:46px}
+.x{min-height:0}
+@media (max-width:520px){
+body{padding-left:10px;padding-right:10px}
+.hd{margin:0 -10px 12px;padding:16px 16px 18px;border-radius:0 0 22px 22px}
+.hd h1{font-size:20px}.hd p{font-size:12px}
+.card{padding:10px;border-radius:16px}
+.top>div{flex:1 1 100%!important}
+#add{width:100%}
+.ent{padding:8px}
+.r1{flex-wrap:wrap}
+.r1>input:first-child,.r1>.nq{flex:1 1 60%}
+.r1>input:nth-child(2),.r1>.nq+input{flex:1 1 100%;order:3}
+.r1>.x{order:2}
+.r2{font-size:12px}.r2 b{font-size:16px}
+.sum div{font-size:14px}.sum div:last-child{font-size:19px}
+.b1,.bh,.bsum{gap:4px;font-size:13px}
+.bsum{font-size:14px}
+}
+.nbh,.nb{display:grid;grid-template-columns:1fr 1.1fr 56px 78px 34px;gap:6px;align-items:center}
+.nbh{padding:0 4px 6px}.nbh span:nth-child(3),.nbh span:nth-child(4){text-align:right}
+.paper{border-radius:12px;border:1px solid var(--ln);background:var(--in);overflow:hidden}
+.nb.ent{background:transparent;border:0;border-bottom:1px solid var(--ln);border-radius:0;margin:0;padding:7px 6px;min-height:48px}
+.nb input{padding:9px 8px;min-height:44px;background:var(--card)}
+.nb .nq{padding:11px 8px;font-size:15px;min-height:0}
+.pw{min-width:0}.pw .js{font-size:11px;color:var(--mut);display:block}
+.cc{text-align:right}.cc b{font-size:15px;font-variant-numeric:tabular-nums}
+.cc:nth-last-child(2) b{color:var(--ac);font-size:16px}
+@media (max-width:520px){.nbh,.nb{grid-template-columns:.95fr 1.05fr 44px 62px 28px;gap:4px}.nb.ent{padding:6px 3px}.nb input{padding:8px 6px;font-size:15px}.cc b{font-size:13px}.cc:nth-last-child(2) b{font-size:14px}.nb .nq{font-size:13px;padding:10px 6px}}
+.bst{margin-top:8px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:14px;line-height:1.5}
+.bst:empty{display:none}
+.bst.ok{background:rgba(15,157,88,.14);color:var(--ac)}
+.bst.bad{background:rgba(229,72,77,.14);color:var(--bad)}
+.cgh,.cg{display:grid;grid-template-columns:1.4fr .7fr 1fr 34px;gap:6px;align-items:center}
+.cgh span:not(:first-child){text-align:right}
+#t3 .mki,#t3 .mkh{display:none}
+#t3.mkon .mki,#t3.mkon .mkh{display:block}
+#t3.mkon .cg,#t3.mkon .cgh{grid-template-columns:1.2fr .85fr .7fr 1fr 30px}
+.mki{text-align:right;padding:9px 6px;min-width:0;border-color:var(--gold)!important}
+.cg{padding:6px 4px;border-bottom:1px solid var(--ln)}
+.cg b{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+.cg b:nth-of-type(2){color:var(--ac);font-size:16px}
+.cg .js{font-size:11px;color:var(--mut);display:block}
+.tabs button{font-size:13px;padding-left:2px;padding-right:2px}
+textarea{font-size:16px;padding:11px 12px;border:1.5px solid var(--ln);border-radius:12px;background:var(--in);color:var(--tx);width:100%;box-sizing:border-box;min-height:84px;font-family:inherit;outline:none;resize:vertical}
+textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(15,157,88,.18)}
+.two{display:flex;gap:8px;align-items:flex-start}
+.col{flex:1 1 0;min-width:0}
+.ch{font-size:14px;margin:0 0 8px;color:var(--ac)}.ch small{color:var(--mut);font-weight:400}
+.csub{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--in);border:1px solid var(--ln);font-size:12px;color:var(--mut);line-height:1.6}
+.csub b{color:var(--tx)}
+@media (min-width:701px){.w{max-width:1040px}}
+@media (max-width:700px){
+.two.vb{gap:5px}
+.two.vb .nbh{display:none}
+.two.vb .nb.ent{grid-template-columns:1fr 34px 46px;gap:3px;padding:5px 2px;position:relative;min-height:0}
+.two.vb .nb>.nm,.two.vb .nb>.nq{grid-column:1/-1}
+.two.vb .nb>.nm{padding-right:30px}
+.two.vb .nb>span{display:none}
+.two.vb .nb .x{position:absolute;right:0;top:4px;padding:3px 6px;min-height:0;font-size:12px;border:0;background:transparent}
+.two.vb .nb input{min-height:38px;padding:6px 5px;font-size:14px}
+.two.vb .nb .nq{font-size:12px;padding:8px 6px}
+.two.vb .cc b{font-size:12px}.two.vb .cc:nth-last-child(2) b{font-size:12px}
+.two.vb .pw .js{font-size:10px}
+.ch{font-size:12px}.ch small{display:block}
+.csub{font-size:11px;padding:6px}
+}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;margin-top:6px;background:var(--in);cursor:pointer;font-size:14px}
+.sr b{font-size:15px}.sr span{color:var(--mut);font-size:12px;text-align:right}
+.nb .cci{width:100%;box-sizing:border-box;text-align:right;font-weight:700;font-size:15px;padding:9px 4px;min-height:44px;background:var(--card)}
+.nb .cci::placeholder{color:var(--mut);opacity:1;font-weight:700}
+.nb .cci.man{border-color:var(--gold);color:var(--tx);box-shadow:0 0 0 2px rgba(245,185,66,.25)}
+.nbh,.nb{grid-template-columns:1fr 1.1fr 66px 78px 34px}
+@media (max-width:520px){.nbh,.nb{grid-template-columns:.95fr 1.05fr 52px 62px 28px}}
+@media (max-width:700px){.two.vb .nb.ent{grid-template-columns:1fr 42px 46px}.two.vb .nb .cci{min-height:38px;font-size:12px;padding:6px 3px}}
+#t1 .mki,#t1 .mkh{display:none}
+#t1.mkon .mki,#t1.mkon .mkh{display:block}
+.nb .mki{width:100%;box-sizing:border-box;text-align:right;font-weight:700;padding:9px 4px;min-height:44px;background:var(--card)}
+#t1.mkon .nbh,#t1.mkon .nb{grid-template-columns:1fr 1.1fr 70px 66px 78px 34px}
+@media (max-width:520px){#t1.mkon .nbh,#t1.mkon .nb{grid-template-columns:.8fr 1fr 46px 46px 56px 26px}}
+@media (max-width:700px){#t1.mkon .two.vb .nb.ent{grid-template-columns:1fr 1fr;gap:3px}#t1.mkon .two.vb .nb .mki{min-height:38px;font-size:13px;padding:6px 4px}}
+html{touch-action:manipulation}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#0b6e4f}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:15}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-weight:700;min-height:54px;border-radius:14px}
+.tabs button i{font-style:normal;font-size:21px;line-height:1}
+.tabs button.on span{color:#fff}
+#mini{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:620px;margin-inline:auto;display:flex;gap:6px;background:linear-gradient(135deg,#0b6e4f,#0f9d58);color:#fff;border-radius:16px;padding:8px 10px;z-index:19;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+#mini div{flex:1;text-align:center;font-variant-numeric:tabular-nums}
+#mini small{display:block;font-size:10px;opacity:.85;text-transform:uppercase;letter-spacing:.4px}
+#mini b{font-size:16px}#mini .bq{background:rgba(255,255,255,.2);border-radius:12px;padding:2px 0}#mini .bq b{font-size:18px}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+@media (max-width:700px){
+.hd{padding:11px 16px;margin:0 -10px 10px;border-radius:0 0 18px 18px}
+.hd h1{font-size:18px}.hd p{display:none}
+p.hint:not(.ms){display:none}
+button{min-height:48px}
+.card{margin-bottom:10px}
+}
+.two.one #colB{display:none}
+#ops{position:fixed;right:12px;bottom:calc(140px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:19}
+#ops button{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;font-size:24px;font-weight:800;line-height:1;background:var(--card);border:2px solid var(--ac);color:var(--ac);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.seg{display:flex;gap:4px;background:var(--in);border:1px solid var(--ln);border-radius:14px;padding:4px;margin-bottom:10px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:14;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.seg button{flex:1;border:0;background:transparent;min-height:42px;border-radius:10px;font-size:14px;font-weight:700;padding:6px 4px}
+.seg button.on{background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff}
+.two.vA #colB{display:none}
+.two.vB .col:first-child{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hd"><h1>🌾 Mandi Khata</h1><p>Commission aur baqi hisab khud nikalta hai</p></div>
+<div id="mini"></div>
+<div id="ops"><button class="opk" data-op="*" aria-label="Zarb">×</button><button class="opk" data-op="+" aria-label="Jama">+</button></div>
+<div class="tabs"><button id="tb1" class="on"><i>📒</i><span>Khata</span></button><button id="tb2"><i>🧮</i><span>Roz ka Jama</span></button><button id="tb3"><i>🔢</i><span>Commission</span></button></div>
+<div id="t1">
+<div class="card top">
+<div style="flex:1;min-width:130px"><input type="date" id="dt"></div>
+<div style="flex:1;min-width:130px"><select id="old"></select></div>
+<button class="p" id="add">+ Nayi line</button>
+<div style="flex:1 1 100%"><input type="text" id="sq" inputmode="text" placeholder="🔍 Tareekh dhoondhein (jaise 07-12 ya 2026)"><div id="sres"></div></div>
+<button id="mkt1" style="flex:1 1 100%">🏪 Market: Band</button>
+<button id="two1" style="flex:1 1 100%">📑 Doosra Khana: Chalu</button>
+</div>
+<div class="card">
+<div class="seg" id="seg"><button data-v="A">Pehla Khana</button><button data-v="B">Doosra Khana</button><button data-v="both">Dono</button></div>
+<div class="two">
+<div class="col"><h3 class="ch">Pehla Khana <small>(Naqdi wala)</small></h3>
+<div class="bh nbh"><span>Naam</span><span>Paisa</span><span class="mkh">Market</span><span>Comm.</span><span>Total</span><span></span></div>
+<div id="rows" class="paper"></div><div class="csub" id="subA"></div></div>
+<div class="col" id="colB"><h3 class="ch">Doosra Khana</h3>
+<div class="bh nbh"><span>Naam</span><span>Paisa</span><span class="mkh">Market</span><span>Comm.</span><span>Total</span><span></span></div>
+<div id="rowsB" class="paper"></div><div class="csub" id="subB"></div></div>
+</div>
+<p class="hint">Pehli line hamesha Naqdi ki hai. Aik naam ki kai raqamein + laga kar likhein (jaise 1920+1000+220). Commission = kul paisa ÷ 16, phir last digit 5 ya zyada ho to upar, 5 se kam ho to neeche (10 par). Agar paisa ka last digit 5 ho (jaise 525) to commission ka last digit bhi 5 hota hai (525 par 35), taake total zero figure aaye (560). Baqi total ka last digit isi usool se round hota hai. Har tareekh ka data alag save hota hai.</p>
+</div>
+<div class="card" id="balc">
+<h2 class="st">⚖️ Balance check</h2>
+<input type="text" inputmode="tel" id="bal" placeholder="Copy ka balance (kul paisa) likhein">
+<div id="balst" class="bst"></div>
+</div>
+<div class="card sum" id="sum"></div>
+<div style="text-align:center"><button id="del">Is tareekh ka data mitayein</button></div>
+</div>
+<div id="t3" style="display:none">
+<div class="card">
+<h2 class="st">🔢 Commission Calculator</h2>
+<div class="top" style="margin-bottom:8px"><button id="mkt" style="flex:1 1 100%">🏪 Market: Band</button></div>
+<div class="top" style="margin-bottom:8px"><button class="p" id="mic" style="flex:2">🎤 Bolna shuru karein</button><button id="mlang" style="flex:1">اردو</button></div>
+<div id="mst" class="bst"></div>
+<textarea id="dict" placeholder="🎤 Yahan tap karein, keyboard ka mic EK BAAR dabayein aur lagatar raqamein bolte jayein. Har raqam alag line banegi; 'اور' ya 'جمع' bolein to pichli raqam ke saath jama hogi."></textarea>
+<div class="top" style="margin:6px 0 0"><button id="vo" style="flex:1">🔊 Awaaz: Chalu</button><button id="dclr" style="flex:1">Box saaf karein</button></div>
+<div class="top" style="margin-bottom:8px"><button class="opb" data-op="+" style="flex:1">＋ Jama (+)</button><button class="opb" data-op="*" style="flex:1">✕ Zarb (×)</button></div>
+<div class="bh cgh" style="margin-top:10px"><span>Paisa</span><span>Comm.</span><span>Total</span><span></span></div>
+<div id="crows"></div>
+<div class="top" style="margin-top:10px"><button id="cclr" style="flex:1">Saaf karein</button></div>
+<p class="hint">Sirf hisab ke liye: paisa likhein (+ laga kar jama, ya * / × laga kar zarb, jaise 12*150 ya 12*150+500), commission aur total usi usool se khud aate hain. Ye khata mein save nahi hota. Likhte hi agli line khud ban jati hai.</p>
+</div>
+<div class="card sum" id="csum"></div>
+</div>
+<div id="t2" style="display:none">
+<div class="card" id="bsec">
+<h2 class="st">🧮 Roz ka Jama Khata</h2>
+<input type="text" id="hq" placeholder="🔍 Tareekh dhoondhein (jaise 07-12 ya 2026)" style="margin-bottom:10px">
+<div class="bh"><span>Tareekh</span><span>Paisa</span><span id="hch">Commission</span><span>Total paisa</span></div>
+<div id="brows"></div>
+<div class="bsum" id="bsum"></div>
+<p class="hint">Har din ke mandi khata ka Kul paisa, Kul commission aur Total paisa yahan khud alag likha jata hai. Neeche sab dinon ka kul jama hai. Kisi tareekh par tap karein to us din ka khata khul jayega.</p>
+</div>
+</div>
+</div>
+<script>
+var KEY="mandi-khata-v2",days={},cur="",rows=[],KEYB="mandi-khata-b-v1",sideB={},rowsB=[];
+function blank(){return [{n:"",p:""},{n:"",p:""}]}
+function r10(v){v=Math.floor(v);var r=v%10;return r>=5?v-r+10:v-r}
+function sm(s){return String(s==null?"":s).replace(/,/g,"").replace(/[×xX]/g,"*").split("+").reduce(function(a,t){var f=t.split("*").filter(function(x){return x.trim()!==""});if(!f.length)return a;return a+f.reduce(function(m,x){return m*(parseFloat(x)||0)},1)},0)}
+function com(p){p=Number(p)||0;var v=Math.floor(p/16);if(p%10===5)return v-v%10+5;return r10(v)}
+function fmt(n){return Number(n).toLocaleString("en-US")}
+var D=document.getElementById("dt");
+function load(){
+try{sideB=JSON.parse(localStorage.getItem(KEYB))||{}}catch(e){sideB={}}
+try{var s=localStorage.getItem(KEY);if(s){var d=JSON.parse(s);days=d.days||{};cur=d.last||""}
+else{var o=localStorage.getItem("mandi-khata-v1");if(o){var od=JSON.parse(o);if(od.rows&&od.date){days[od.date]=od.rows.map(function(r){return{n:r.n,p:r.p}});cur=od.date}}}}catch(e){}
+if(!cur)cur=new Date().toISOString().slice(0,10);
+D.value=cur;open(cur)}
+function open(d){cur=d;rows=days[d]||blank();days[d]=rows;rowsB=sideB[d]||[{n:"",p:""}];sideB[d]=rowsB;D.value=d;save();list();balset();render();bopen()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({days:days,last:cur}));localStorage.setItem(KEYB,JSON.stringify(sideB))}catch(e){}}
+function list(){var s=document.getElementById("old"),k=Object.keys(days).sort().reverse();
+s.innerHTML='<option value="">Purani tareekhein ('+k.length+')</option>'+k.map(function(x){return'<option value="'+x+'">'+x+'</option>'}).join("")}
+var twoB=true,TWK="mandi-khata-two-v1";try{twoB=localStorage.getItem(TWK)!="0"}catch(e){}
+var mkA=false,MKA="mandi-khata-mkA-v1";try{mkA=localStorage.getItem(MKA)=="1"}catch(e){}
+function cval(r){var p=sm(r.p),man=String(r.c==null?"":r.c).trim()!=="",c=man?sm(r.c):com(p),m=mkA?sm(r.m):0;return[p,c,(man?p+c:r10(p+c))+m,man,m]}
+function rowEl(r,i,L,cid,first){
+var tb=document.getElementById(cid),e=document.createElement("div"),f=first&&i==0;e.className="ent nb";
+e.innerHTML=(f?'<div class="nq">💵 Naqdi</div>':'<input type="text" class="nm" placeholder="Naam" value="'+(r.n||"").replace(/"/g,"&quot;")+'">')+
+'<div class="pw"><input type="text" class="pp" inputmode="tel" placeholder="Paisa" value="'+r.p+'"><span class="js"></span></div>'+
+'<input type="text" class="mki" inputmode="tel" placeholder="Market" value="'+(r.m||"")+'"><div class="cc"><input type="text" class="cci" inputmode="tel" placeholder="-" value="'+(r.c||"")+'"></div><div class="cc"><b class="tt"></b></div>'+(f?'<span></span>':'<button class="x">✕</button>');
+var nm=e.querySelector(".nm"),pp=e.querySelector(".pp"),ci=e.querySelector(".cci");
+var mi=e.querySelector(".mki");mi.oninput=function(){r.m=this.value;calc();save()};
+ci.oninput=function(){r.c=this.value;calc();save()};ci.onblur=function(){calc()};ci.onfocus=function(){this.select()};
+function addNext(){var nr={n:"",p:""};L.push(nr);tb.appendChild(rowEl(nr,L.length-1,L,cid,first))}
+if(nm){nm.oninput=function(){r.n=this.value;save()};nm.onkeydown=function(ev){if(ev.key=="Enter"){ev.preventDefault();pp.focus()}};e.querySelector(".x").onclick=function(){L.splice(i,1);if(!L.length)L.push({n:"",p:""});save();render()}}
+pp.oninput=function(){r.p=this.value;if(i==L.length-1&&sm(r.p)>0)addNext();calc();save()};
+pp.onkeydown=function(ev){if(ev.key=="Enter"){ev.preventDefault();if(i==L.length-1){addNext();calc();save()}tb.children[i+1].querySelector("input").focus()}};
+return e}
+function renderCol(L,cid,first){var tb=document.getElementById(cid);tb.innerHTML="";
+if(L.length&&sm(L[L.length-1].p)>0)L.push({n:"",p:""});
+L.forEach(function(r,i){tb.appendChild(rowEl(r,i,L,cid,first))})}
+function render(focus){
+renderCol(rows,"rows",true);renderCol(rowsB,"rowsB",false);
+calc();
+if(focus){var l=document.getElementById("rows").children;l[l.length-1].querySelector("input").focus()}}
+function colCalc(L,cid,first){var trs=document.getElementById(cid).children,P=0,C=0,T=0,N=0,M=0;
+L.forEach(function(r,i){var v=cval(r),p=v[0],c=v[1],t=v[2],man=v[3];M+=v[4];P+=p;C+=c;T+=t;if(first&&i==0)N=t;
+var e=trs[i];if(!e)return;e.querySelector(".js").textContent=/[+*xX×]/.test(r.p)?"= "+fmt(p):"";
+var ci=e.querySelector(".cci");ci.className="cci"+(man?" man":"");if(!man&&document.activeElement!==ci)ci.value=p?c:"";ci.placeholder="-";e.querySelector(".tt").textContent=p?fmt(t):"-"});return[P,C,T,N,M]}
+function subt(x){return"Paisa <b>"+fmt(x[0])+"</b> · Comm. <b>"+fmt(x[1])+"</b>"+(mkA?" · Market <b>"+fmt(x[4])+"</b><br>Comm.+Market <b>"+fmt(x[1]+x[4])+"</b>":"")+"<br>Total <b>"+fmt(x[2])+"</b>"}
+function calc(){
+var a=colCalc(rows,"rows",true),b=twoB?colCalc(rowsB,"rowsB",false):[0,0,0,0,0],P=a[0]+b[0],C=a[1]+b[1],T=a[2]+b[2],N=a[3],M=a[4]+b[4];
+document.getElementById("subA").innerHTML=subt(a);document.getElementById("subB").innerHTML=subt(b);
+document.getElementById("sum").innerHTML=
+"<div><span>Kul paisa (dono khane)</span><span>"+fmt(P)+"</span></div>"+
+"<div><span>Kul commission</span><span>"+fmt(C)+"</span></div>"+
+(mkA?"<div><span>Kul market</span><span>"+fmt(M)+"</span></div><div><span>Commission + Market (jama)</span><span>"+fmt(C+M)+"</span></div>":"")+"<div><span>Total paisa</span><span>"+fmt(T)+"</span></div>"+
+"<div><span>Naqdi (commission samet)</span><span>− "+fmt(N)+"</span></div>"+
+"<div><span>Baqi banta hai</span><span>"+fmt(T-N)+"</span></div>";document.getElementById("mini").innerHTML="<div><small>Total</small><b>"+fmt(T)+"</b></div><div><small>Naqdi</small><b>−"+fmt(N)+"</b></div><div class='bq'><small>Baqi</small><b>"+fmt(T-N)+"</b></div>";bchk(P);hist()}
+document.getElementById("add").onclick=function(){rows.push({n:"",p:""});save();render(true)};
+D.onchange=function(){if(this.value)open(this.value)};
+document.getElementById("old").onchange=function(){if(this.value)open(this.value)};
+var dl=document.getElementById("del");
+dl.onclick=function(){if(dl.dataset.s){delete dl.dataset.s;dl.textContent="Is tareekh ka data mitayein";days[cur]=blank();rows=days[cur];sideB[cur]=[{n:"",p:""}];rowsB=sideB[cur];save();list();render();bopen()}else{dl.dataset.s=1;dl.textContent="Pakka? Dobara dabayein"}};
+function bopen(){hist()}
+function dsum(rs){var P=0,C=0,T=0;rs.forEach(function(r){var v=cval(r);P+=v[0];C+=v[1]+v[4];T+=v[2]});return[P,C,T]}
+function hist(){
+var b=document.getElementById("brows");if(!b)return;document.getElementById("hch").textContent=mkA?"Comm.+Market":"Commission";b.innerHTML="";var GP=0,GC=0,GT=0;
+Object.keys(days).sort().reverse().forEach(function(d){
+if(!dmatch(d,document.getElementById("hq").value))return;var x=dsum(days[d]),y=twoB?dsum(sideB[d]||[]):[0,0,0];x=[x[0]+y[0],x[1]+y[1],x[2]+y[2]];if(!x[0])return;GP+=x[0];GC+=x[1];GT+=x[2];
+var e=document.createElement("div");e.className="b1"+(d==cur?" cu":"");var bv=bals[d],mk=bv?(Math.round(sm(bv))==Math.round(x[0])?" ✅":" ❌"):"";
+e.innerHTML="<div class='bd'>"+d.slice(8)+"-"+d.slice(5,7)+mk+"<small>"+d.slice(0,4)+"</small></div><div>"+fmt(x[0])+"</div><div>"+fmt(x[1])+"</div><div class='bt'>"+fmt(x[2])+"</div>";
+e.onclick=function(){open(d);tab(1)};
+b.appendChild(e)});
+if(!b.children.length)b.innerHTML="<p class='hint ms'>Abhi koi paisa likha nahi gaya.</p>";
+document.getElementById("bsum").innerHTML="<div><small>Kul paisa</small>"+fmt(GP)+"</div><div><small>"+(mkA?"Kul comm.+market":"Kul commission")+"</small>"+fmt(GC)+"</div><div><small>Kul total</small>"+fmt(GT)+"</div>"}
+function tab(n){for(var k=1;k<=3;k++){document.getElementById("t"+k).style.display=k==n?"":"none";document.getElementById("tb"+k).className=k==n?"on":""}document.getElementById("mini").style.display=n==1?"flex":"none";document.getElementById("ops").style.display=n==1?"flex":"none";if(n==2)hist();if(n==3)crender();window.scrollTo(0,0)}
+document.getElementById("tb3").onclick=function(){tab(3)};
+document.getElementById("tb1").onclick=function(){tab(1)};document.getElementById("tb2").onclick=function(){tab(2)};
+var BK="mandi-khata-bal-v1",bals={};
+try{bals=JSON.parse(localStorage.getItem(BK))||{}}catch(e){bals={}}
+function balset(){document.getElementById("bal").value=bals[cur]||""}
+function bchk(P){var inp=document.getElementById("bal").value,st=document.getElementById("balst");
+if(!String(inp).trim()){st.className="bst";st.textContent="";return}
+var b=Math.round(sm(inp)),w=Math.round(P);
+if(b==w){st.className="bst ok";st.textContent="✅ Balance bilkul theek hai ("+fmt(w)+")"}
+else{var d=Math.abs(b-w);st.className="bst bad";st.textContent="❌ Balance nahi mila. Copy: "+fmt(b)+" | Website ka kul paisa: "+fmt(w)+" | Farq: "+fmt(d)+(w<b?" kam hai (koi entry reh gayi ya kam likhi gayi)":" zyada hai (koi entry dobara ya zyada likhi gayi)")}}
+document.getElementById("bal").oninput=function(){bals[cur]=this.value;try{localStorage.setItem(BK,JSON.stringify(bals))}catch(e){}calc()};
+var CK="mandi-khata-calc-v1",crows=[{p:""}],mk=false,MKK="mandi-khata-mk-v1";try{mk=localStorage.getItem(MKK)=="1"}catch(e){}
+try{var cs=JSON.parse(localStorage.getItem(CK));if(cs&&cs.length)crows=cs}catch(e){}
+function csave(){try{localStorage.setItem(CK,JSON.stringify(crows))}catch(e){}}
+function cEl(r,i){var cb=document.getElementById("crows"),e=document.createElement("div");e.className="cg";
+e.innerHTML='<div><input type="text" inputmode="text" placeholder="Paisa (ya keyboard ka 🎤)" value="'+r.p+'"><span class="js"></span></div><input type="text" class="mki" inputmode="tel" placeholder="Market" value="'+(r.m||"")+'"><b class="cm"></b><b class="tt"></b>'+(i==0&&crows.length==1?'<span></span>':'<button class="x">✕</button>');
+var inp=e.querySelector("input"),mi=e.querySelector(".mki");mi.oninput=function(){r.m=this.value;ccalc();csave()};
+function nx(){crows.push({p:""});cb.appendChild(cEl(crows[crows.length-1],crows.length-1))}
+var tmr;
+function fix(){var v=inp.value;if(!/[\u0600-\u06FF]/.test(v))return;var n=nums(v);if(!n.length)return;var j=n.join("+");inp.value=j;r.p=j;if(i==crows.length-1)nx();ccalc();csave();var p=sm(j),c=com(p),t=r10(p+c);mst("Suna: "+v+" → paisa "+p+", commission "+c+", total "+t);say("کمیشن "+n2u(c)+"، ٹوٹل "+n2u(t))}
+inp.oninput=function(){clearTimeout(tmr);r.p=this.value;if(i==crows.length-1&&sm(r.p)>0)nx();ccalc();csave();tmr=setTimeout(fix,900)};
+inp.onkeydown=function(ev){if(ev.key=="Enter"){ev.preventDefault();if(i==crows.length-1){nx();ccalc();csave()}cb.children[i+1].querySelector("input").focus()}};
+var x=e.querySelector(".x");if(x)x.onclick=function(){crows.splice(i,1);if(!crows.length)crows=[{p:""}];csave();crender()};
+return e}
+function crender(){var cb=document.getElementById("crows");cb.innerHTML="";if(sm(crows[crows.length-1].p)>0)crows.push({p:""});crows.forEach(function(r,i){cb.appendChild(cEl(r,i))});ccalc()}
+function ccalc(){var el=document.getElementById("crows").children,P=0,C=0,T=0,M=0;
+crows.forEach(function(r,i){var p=sm(r.p),c=com(p),m=mk?sm(r.m):0,t=r10(p+c)+m;P+=p;C+=c;T+=t;M+=m;var e=el[i];if(!e)return;
+e.querySelector(".js").textContent=/[+*xX×]/.test(r.p)?"= "+fmt(p):"";e.querySelector(".cm").textContent=p?c:"";e.querySelector(".tt").textContent=p?fmt(t):""});
+document.getElementById("csum").innerHTML="<div><span>Kul paisa</span><span>"+fmt(P)+"</span></div><div><span>Kul commission</span><span>"+fmt(C)+"</span></div>"+(mk?"<div><span>Kul market</span><span>"+fmt(M)+"</span></div><div><span>Commission + Market (jama)</span><span>"+fmt(C+M)+"</span></div>":"")+"<div><span>Kul total</span><span>"+fmt(T)+"</span></div>"}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,lis=false,spk=false,lang="ur-PK";
+var ign=0;
+function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=1;spk=true;u.onend=u.onerror=function(){spk=false;ign=Date.now()+500};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){spk=false}}
+function mst(t,bad){var m=document.getElementById("mst");m.className="bst"+(t?(bad?" bad":" ok"):"");m.textContent=t}
+var UW="صفر ایک دو تین چار پانچ چھ سات آٹھ نو دس گیارہ بارہ تیرہ چودہ پندرہ سولہ سترہ اٹھارہ انیس بیس اکیس بائیس تئیس چوبیس پچیس چھبیس ستائیس اٹھائیس انتیس تیس اکتیس بتیس تینتیس چونتیس پینتیس چھتیس سینتیس اڑتیس انتالیس چالیس اکتالیس بیالیس تینتالیس چوالیس پینتالیس چھیالیس سینتالیس اڑتالیس انچاس پچاس اکاون باون ترپن چون پچپن چھپن ستاون اٹھاون انسٹھ ساٹھ اکسٹھ باسٹھ تریسٹھ چونسٹھ پینسٹھ چھیاسٹھ سڑسٹھ اڑسٹھ انہتر ستر اکہتر بہتر تہتر چوہتر پچھتر چھہتر ستتر اٹھہتر اناسی اسی اکیاسی بیاسی تراسی چوراسی پچاسی چھیاسی ستاسی اٹھاسی نواسی نوے اکیانوے بانوے ترانوے چورانوے پچانوے چھیانوے ستانوے اٹھانوے ننانوے".split(" "),UM={};UW.forEach(function(w,i){UM[w]=i});UM["چھے"]=6;UM["آٹھ"]=8;UM["ایک"]=1;
+function n2u(n){n=Math.round(n);if(n==0)return UW[0];var o=[];if(n>=100000){o.push(n2u(Math.floor(n/100000))+" لاکھ");n%=100000}if(n>=1000){o.push(n2u(Math.floor(n/1000))+" ہزار");n%=1000}if(n>=100){o.push(UW[Math.floor(n/100)]+" سو");n%=100}if(n>0)o.push(UW[n]);return o.join(" ")}
+function uparse(t){t=t.replace(/[\u064B-\u065F]/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/ۃ/g,"ہ");var tk=t.split(/\s+/),out=[],cur=0,tot=0,has=false;
+function fl(){if(has){out.push(String(tot+cur))}cur=0;tot=0;has=false}
+tk.forEach(function(w){if(w=="سو"){cur=(cur||1)*100;has=true}else if(w=="ہزار"){tot+=(cur||1)*1000;cur=0;has=true}else if(w=="لاکھ"){tot+=(cur||1)*100000;cur=0;has=true}else if(UM[w]!==undefined){cur+=UM[w];has=true}else fl()});fl();return out}
+function nums(t){t=t.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/(\d),(\d)/g,"$1$2");var d=t.match(/\d+(\.\d+)?/g);return d||uparse(t)}
+function addv(v){crows[crows.length-1].p=v;crows.push({p:""});crender();csave();var p=sm(v),c=com(p);return[p,c,r10(p+c)]}
+function heard(t){var n=nums(t),tl=t.toLowerCase();
+if(!n.length){if(/kul|total|ٹوٹل|کل|jama|جمع/.test(tl)){var P=0,C=0,T=0;crows.forEach(function(r){var p=sm(r.p),c=com(p);P+=p;C+=c;T+=r10(p+c)});mst("Kul paisa "+fmt(P)+", commission "+fmt(C)+", total "+fmt(T));say(lang=="ur-PK"?"کل پیسے "+n2u(P)+"، کل کمیشن "+n2u(C)+"، کل ٹوٹل "+n2u(T):"Kul paisa "+P+". Commission "+C+". Total "+T+".")}else mst("Suna: "+t+" (koi raqam nahi mili)",true);return}
+var join=/plus|and|aur|اور|جمع|\+/.test(tl),parts=join?[n.join("+")]:n,out=[],sp=[];
+parts.forEach(function(v){var r=addv(v);out.push("Paisa "+r[0]+", commission "+r[1]+", total "+r[2]);sp.push(lang=="ur-PK"?"کمیشن "+n2u(r[1])+"، ٹوٹل "+n2u(r[2]):out[out.length-1])});
+mst("Suna: "+t+" → "+out.join(" | "));say(sp.join(". "))}
+function go(){if(!SR||!lis||spk)return;try{rec=new SR();rec.lang=lang;rec.continuous=true;rec.interimResults=false;
+rec.onresult=function(ev){for(var k=ev.resultIndex;k<ev.results.length;k++){if(ev.results[k].isFinal&&!spk&&Date.now()>ign)heard(ev.results[k][0].transcript)}};
+rec.onerror=function(ev){if(ev.error=="not-allowed"||ev.error=="service-not-allowed"){lis=false;setMic();mst("Is page mein seedha mic band hai (preview/link ki pabandi). Hal: neeche paisa wale dabbe par tap karein, phir phone ke keyboard ka 🎤 dabayein aur Urdu mein raqam bolein. Page khud us ko raqam bana kar commission bol kar bata dega.",true)}};
+rec.onend=function(){if(lis)setTimeout(go,250)};rec.start()}catch(e){}}
+function setMic(){document.getElementById("mic").textContent=lis?"⏹ Bolna band karein":"🎤 Bolna shuru karein"}
+document.getElementById("mic").onclick=function(){if(location.protocol=="file:"){mst("File (file://) se Chrome mic nahi chalne deta. Is file ko https wali website par rakhna parega (GitHub Pages wagaira). Tab tak keyboard ke mic wala dabba istemal karein.",true);return}if(!SR){mst("Is browser mein mic support nahi. Chrome mein kholein.",true);return}
+lis=!lis;setMic();if(lis){mst("Sun raha hoon... paisa bolein (jaise \"paanch sau pachees\" ya 525). Kai raqamein jama karne ke liye beech mein \"plus\" ya \"aur\" bolein.");go()}else{mst("");try{rec&&rec.stop()}catch(e){}speechSynthesis.cancel()}};
+document.getElementById("mlang").onclick=function(){lang=lang=="ur-PK"?"en-IN":"ur-PK";this.textContent=lang=="ur-PK"?"اردو":"English";if(lis){try{rec&&rec.stop()}catch(e){}}};
+var dict=document.getElementById("dict"),done=0,tm2,vo=true;
+var ptxt="";
+function dproc(){var v=dict.value,nw=v.indexOf(ptxt)==0?v.slice(ptxt.length):(ptxt.indexOf(v)==0?"":v);ptxt=v;
+var t=nw.replace(/(اور|جمع|plus|aur|and)/gi," + ").replace(/،/g," "),ent=[];
+t.split("+").forEach(function(seg,k){nums(seg).forEach(function(x,j){if(k>0&&j==0&&ent.length)ent[ent.length-1]+="+"+x;else ent.push(x)})});
+if(ent.length){var sp=[],out=[];
+ent.forEach(function(v){var r=addv(v);out.push("Paisa "+r[0]+", commission "+r[1]+", total "+r[2]);sp.push("کمیشن "+n2u(r[1])+"، ٹوٹل "+n2u(r[2]))});
+mst(out.join(" | "));if(vo)say(sp.join(". "))}
+if(dict.value.length>300){dict.value="";ptxt=""}}
+dict.oninput=function(){clearTimeout(tm2);tm2=setTimeout(dproc,900)};
+document.getElementById("vo").onclick=function(){vo=!vo;this.textContent=vo?"🔊 Awaaz: Chalu":"🔇 Awaaz: Band";if(!vo){try{speechSynthesis.cancel()}catch(e){}}};
+document.getElementById("dclr").onclick=function(){dict.value="";ptxt=""};
+document.getElementById("cclr").onclick=function(){crows=[{p:""}];csave();crender()};
+function dfm(d){var y=d.slice(0,4),m=d.slice(5,7),dd=d.slice(8);return[d,dd+"-"+m+"-"+y,dd+"-"+m,m+"-"+dd,y+"-"+m,y]}
+function dmatch(d,q){q=String(q||"").trim().replace(/[\/.\s]+/g,"-").replace(/^-+|-+$/g,"");if(!q)return true;return dfm(d).some(function(x){return x.indexOf(q)>-1})}
+function sres(){var q=document.getElementById("sq").value,box=document.getElementById("sres");box.innerHTML="";if(!q.trim())return;
+var k=Object.keys(days).sort().reverse().filter(function(d){return dmatch(d,q)});
+if(!k.length){box.innerHTML="<p class='hint ms'>Is tareekh ka koi khata nahi mila.</p>";return}
+k.slice(0,15).forEach(function(d){var a=dsum(days[d]),b=twoB?dsum(sideB[d]||[]):[0,0,0],P=a[0]+b[0],T=a[2]+b[2],e=document.createElement("div");e.className="sr";
+e.innerHTML="<b>"+d.slice(8)+"-"+d.slice(5,7)+"-"+d.slice(0,4)+"</b><span>"+(P?"Paisa "+fmt(P)+" | Total "+fmt(T):"khali")+"</span>";
+e.onclick=function(){document.getElementById("sq").value="";box.innerHTML="";open(d)};box.appendChild(e)})}
+document.getElementById("sq").oninput=sres;
+document.getElementById("hq").oninput=hist;
+function setMk(){document.getElementById("t3").classList.toggle("mkon",mk);var b=document.getElementById("mkt");b.textContent=mk?"🏪 Market: Chalu (market khud plus hoti hai)":"🏪 Market: Band";b.className=mk?"p":""}
+document.getElementById("mkt").onclick=function(){mk=!mk;try{localStorage.setItem(MKK,mk?"1":"0")}catch(e){}setMk();ccalc()};
+setMk();
+function setMkA(){document.getElementById("t1").classList.toggle("mkon",mkA);var b=document.getElementById("mkt1");b.textContent=mkA?"🏪 Market: Chalu (market khud plus hoti hai)":"🏪 Market: Band";b.className=mkA?"p":""}
+document.getElementById("mkt1").onclick=function(){mkA=!mkA;try{localStorage.setItem(MKA,mkA?"1":"0")}catch(e){}setMkA();calc();hist()};
+function setTwo(){document.querySelector(".two").classList.toggle("one",!twoB);var b=document.getElementById("two1");b.textContent=twoB?"📑 Doosra Khana: Chalu":"📑 Doosra Khana: Band (data mehfooz hai)";b.className=twoB?"p":""}
+document.getElementById("two1").onclick=function(){twoB=!twoB;try{localStorage.setItem(TWK,twoB?"1":"0")}catch(e){}setTwo();setView();calc()};
+var VK="mandi-khata-view-v1",vw="";try{vw=localStorage.getItem(VK)||""}catch(e){}
+if(vw!="A"&&vw!="B"&&vw!="both")vw=window.innerWidth<=700?"A":"both";
+function setView(){var t=document.querySelector(".two"),v=twoB?vw:"A";t.classList.remove("vA","vB","vb");t.classList.add(v=="A"?"vA":v=="B"?"vB":"vb");
+var sg=document.getElementById("seg");sg.style.display=twoB?"flex":"none";sg.querySelectorAll("button").forEach(function(b){b.className=b.getAttribute("data-v")==vw?"on":""})}
+document.getElementById("seg").querySelectorAll("button").forEach(function(b){b.onclick=function(){vw=this.getAttribute("data-v");try{localStorage.setItem(VK,vw)}catch(e){}setView()}});
+setTwo();setView();
+setMkA();
+var lastIn=null;
+document.getElementById("crows").addEventListener("focusin",function(ev){if(ev.target.tagName=="INPUT"&&ev.target.className!="mki")lastIn=ev.target});
+document.querySelectorAll(".opb").forEach(function(b){
+b.onmousedown=b.ontouchstart=function(ev){ev.preventDefault()};
+b.onclick=function(){var el=lastIn;if(!el||!document.body.contains(el)){var f=document.querySelector("#crows .cg input");if(!f)return;el=f}
+var op=this.getAttribute("data-op"),a=el.selectionStart==null?el.value.length:el.selectionStart,z=el.selectionEnd==null?a:el.selectionEnd;
+el.value=el.value.slice(0,a)+op+el.value.slice(z);el.focus();try{el.setSelectionRange(a+1,a+1)}catch(e){}
+el.dispatchEvent(new Event("input",{bubbles:true}))}});
+var lastK=null;
+document.querySelector(".two").addEventListener("focusin",function(ev){if(ev.target.matches&&ev.target.matches(".pp,.mki"))lastK=ev.target});
+document.querySelectorAll(".opk").forEach(function(b){
+b.onmousedown=b.ontouchstart=function(ev){ev.preventDefault()};
+b.onclick=function(){var el=lastK;if(!el||!document.body.contains(el)){el=document.querySelector("#rows .pp");if(!el)return}
+var op=this.getAttribute("data-op"),a=el.selectionStart==null?el.value.length:el.selectionStart,z=el.selectionEnd==null?a:el.selectionEnd;
+el.value=el.value.slice(0,a)+op+el.value.slice(z);el.focus();try{el.setSelectionRange(a+1,a+1)}catch(e){}
+el.dispatchEvent(new Event("input",{bubbles:true}))}});
+load();
+</script>
+</body>
+</html>
